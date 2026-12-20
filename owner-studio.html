@@ -7761,59 +7761,15 @@ pre,code{overflow-wrap:anywhere}
   function updateMaintenanceLivePreview() {
     const mode = document.getElementById('adminGlobalMaintMode')?.value || 'off';
     const message = document.getElementById('adminMaintMessage')?.value.trim() || 'नए अपडेट जोड़े जा रहे हैं!';
-    const communityMode = document.getElementById('lock_samvad')?.value || 'open';
     const previewMessage = document.getElementById('maintenancePreviewMessage');
     const previewStatus = document.getElementById('maintenancePreviewStatus');
-    const locked = mode === 'both' || mode === 'web_only' || communityMode === 'maintenance';
-    if (previewMessage) previewMessage.textContent = communityMode === 'maintenance'
-      ? (document.getElementById('msg_samvad')?.value.trim() || 'संवाद मंच पर नए संदेश अस्थायी रूप से बंद हैं।')
-      : message;
+    const locked = mode === 'both' || mode === 'web_only';
+    if (previewMessage) previewMessage.textContent = message;
     if (previewStatus) {
       previewStatus.textContent = locked ? 'मेंटेनेंस / अपडेट' : 'चालू';
       previewStatus.className = locked
         ? 'rounded-full bg-amber-500/20 px-2.5 py-1 text-[10px] font-bold text-amber-200'
         : 'rounded-full bg-emerald-900/60 px-2.5 py-1 text-[10px] font-bold text-emerald-200';
-    }
-  }
-
-  async function loadCommunityFeedback() {
-    const host = document.getElementById('ownerCommunityFeedbackList');
-    if (!host) return;
-    if (typeof isPrimaryOwner !== 'function' || !isPrimaryOwner()) {
-      host.textContent = 'Feedback Inbox केवल Primary Owner के लिए उपलब्ध है।';
-      return;
-    }
-    host.textContent = 'सुझाव लोड हो रहे हैं…';
-    try {
-      const snapshot = await db.collection('communityFeedback').orderBy('createdAt', 'desc').limit(50).get();
-      host.replaceChildren();
-      if (snapshot.empty) { host.textContent = 'अभी कोई सुझाव प्राप्त नहीं हुआ।'; return; }
-      snapshot.forEach(doc => {
-        const data = doc.data() || {};
-        const card = document.createElement('article');
-        card.className = 'rounded-xl border border-stone-200 bg-stone-50 p-3 space-y-2';
-        const author = document.createElement('p');
-        author.className = 'font-bold text-forest';
-        author.textContent = String(data.displayName || 'समाज का सदस्य') + ' · ' + (data.status === 'reviewed' ? 'देख लिया गया' : 'नया');
-        const body = document.createElement('p');
-        body.className = 'whitespace-pre-wrap break-words text-stone-700';
-        body.textContent = String(data.body || '');
-        card.append(author, body);
-        if (data.status !== 'reviewed') {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'rounded-lg bg-forest px-3 py-2 text-xs font-bold text-white';
-          button.textContent = 'देख लिया';
-          button.addEventListener('click', async () => {
-            try { await doc.ref.update({ status: 'reviewed' }); await loadCommunityFeedback(); }
-            catch (error) { showToast('Feedback स्थिति अपडेट नहीं हुई: ' + error.message); }
-          });
-          card.append(button);
-        }
-        host.append(card);
-      });
-    } catch (error) {
-      host.textContent = 'Feedback लोड नहीं हुआ: ' + (error.code || error.message);
     }
   }
 
@@ -7823,56 +7779,7 @@ pre,code{overflow-wrap:anywhere}
   });
   updateMaintenanceLivePreview();
 
-  window.createCommunityPoll = async function createCommunityPoll() {
-    const user = auth.currentUser;
-    if (!user || !currentAdminUser || currentAdminUser.uid !== user.uid || !isPrimaryOwner()) {
-      showToast('मतदान प्रकाशित करने का अधिकार केवल Owner को है।');
-      return;
-    }
 
-    const titleInput = document.getElementById('ownerCommunityPollTitle');
-    const optionsInput = document.getElementById('ownerCommunityPollOptions');
-    const title = String(titleInput?.value || '').trim();
-    const labels = String(optionsInput?.value || '').split(/\r?\n/).map(value => value.trim()).filter(Boolean);
-
-    if (title.length < 4 || title.length > 180 || labels.length < 2 || labels.length > 6 || labels.some(label => label.length > 80)) {
-      showToast('प्रश्न 4–180 अक्षरों में और 2–6 विकल्प (हर विकल्प अलग पंक्ति में) लिखें।');
-      return;
-    }
-
-    const button = document.querySelector('#ownerCommunityPollManager button[onclick="createCommunityPoll()"]');
-    if (button?.dataset.submitting === 'true') return;
-    if (button) {
-      button.dataset.submitting = 'true';
-      button.disabled = true;
-      button.setAttribute('aria-busy', 'true');
-    }
-
-    try {
-      await db.collection('communityPolls').add({
-        title,
-        options: labels.map((text, index) => ({ id: 'option_' + (index + 1), text })),
-        optionIds: labels.map((text, index) => 'option_' + (index + 1)),
-        active: true,
-        createdBy: user.uid,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-      titleInput.value = '';
-      optionsInput.value = '';
-      showToast('मतदान प्रकाशित हो गया। मुख्य वेबसाइट के Community में दिखाई देगा।');
-    } catch (error) {
-      console.error('Owner Studio community poll publish failed:', error);
-      showToast(error?.code === 'permission-denied'
-        ? 'मतदान प्रकाशित नहीं हुआ। Owner अनुमति या Firestore Rules जाँचें।'
-        : 'मतदान प्रकाशित नहीं हुआ। इंटरनेट कनेक्शन जाँचकर फिर प्रयास करें।');
-    } finally {
-      if (button) {
-        button.dataset.submitting = 'false';
-        button.disabled = false;
-        button.removeAttribute('aria-busy');
-      }
-    }
-  };
 </script>
 </body>
 </html>
