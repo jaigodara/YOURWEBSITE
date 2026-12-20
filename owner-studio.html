@@ -1055,10 +1055,6 @@ Ans: B"></textarea>
               <input id="msg_pariksha" maxlength="250" class="w-full rounded-lg border border-stone-200 bg-white p-2" placeholder="परीक्षा के लिए रखरखाव संदेश">
               <label class="flex items-start gap-2 text-[11px] text-stone-600"><input id="allow_pariksha" type="checkbox" class="mt-0.5 accent-forest"><span>मेंटेनेंस के दौरान भी सेक्शन उपयोग करने दें</span></label>
             </div>
-            <div class="rounded-xl bg-stone-50 border border-stone-200 p-3 space-y-2">
-              <div class="flex items-center justify-between gap-2"><span class="font-bold">💬 संवाद मंच (Samvad)</span><select id="lock_samvad" class="p-2 rounded-lg border text-xs font-semibold"><option value="open">🟢 चालू</option><option value="maintenance">🛠️ मेंटेनेंस</option></select></div>
-              <input id="msg_samvad" maxlength="250" class="w-full rounded-lg border border-stone-200 bg-white p-2" placeholder="संवाद मंच के लिए रखरखाव संदेश">
-              <label class="flex items-start gap-2 text-[11px] text-stone-600"><input id="allow_samvad" type="checkbox" class="mt-0.5 accent-forest"><span>रखरखाव में पुराने संदेश पढ़ने दें (नए संदेश बंद रहेंगे)</span></label>
             
             <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-stone-50 border border-stone-200">
               <span>📿 जप माला (Mala)</span><select id="lock_mala" class="p-2 rounded-lg border text-xs"><option value="off">🟢 चालू</option><option value="both">🔴 लॉक</option></select>
@@ -1089,9 +1085,6 @@ Ans: B"></textarea>
       <!-- TRUSTED EDITORS ROLE MANAGER -->
      
 
-<section id="ownerCommunityFeedbackPanel" class="bg-white p-5 rounded-3xl border border-emerald-200 shadow-sm space-y-3">
-  <div class="flex items-center justify-between gap-2"><div><h3 class="font-yatra text-base text-forest">💬 समाज सुझाव / Feedback Inbox</h3><p class="text-xs text-stone-500">सदस्यों द्वारा भेजे गए सुझाव केवल Owner देख सकता है।</p></div><button type="button" onclick="loadCommunityFeedback()" class="rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs font-bold">↻ रिफ्रेश</button></div>
-  <div id="ownerCommunityFeedbackList" class="space-y-2 text-xs" aria-live="polite">सुझाव देखने के लिए रिफ्रेश दबाएँ।</div>
 
 
 <!-- TRUSTED EDITORS ROLE MANAGER -->
@@ -1204,14 +1197,6 @@ Ans: B"></textarea>
       </div>
     </div>
   
-        <section id="ownerCommunityPollManager" class="hidden rounded-2xl border border-amber-200 bg-white p-4 shadow-sm space-y-3" aria-labelledby="ownerCommunityPollHeading">
-          <div>
-            <h3 id="ownerCommunityPollHeading" class="font-yatra text-base font-bold text-forest">📊 समाज संवाद मतदान बनाएँ</h3>
-            <p class="mt-1 text-xs text-stone-600">यहाँ बनाया गया मतदान Community में सभी सदस्यों को दिखेगा। सदस्य एक बार वोट दे सकेंगे।</p>
-          </div>
-          <input id="ownerCommunityPollTitle" maxlength="180" class="w-full rounded-xl border border-stone-300 p-3 text-sm" placeholder="मतदान का प्रश्न लिखें">
-          <textarea id="ownerCommunityPollOptions" rows="4" maxlength="500" class="w-full rounded-xl border border-stone-300 p-3 text-sm" placeholder="विकल्प लिखें — हर विकल्प अलग पंक्ति में"></textarea>
-          <button type="button" onclick="createCommunityPoll()" class="w-full rounded-xl bg-forest px-4 py-3 text-sm font-bold text-white">मतदान प्रकाशित करें</button>
         
 </main>
 
