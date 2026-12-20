@@ -141,35 +141,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <style id="bishnoism-footer-chat-polish">
 .bx-site-footer{background:#143622;color:#f9f7ef;border-top:4px solid #d4af37}.bx-footer-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border:1px solid #ffffff30;border-radius:12px;color:#fff;font-size:12px;font-weight:750;transition:background .18s,color .18s}.bx-footer-link:hover{background:#ffffff14;color:#f5d77b}
-
-
+.bx-chat-message{width:min(96%,720px);margin:0 auto!important;border:0!important;padding:12px 14px!important;border-radius:18px!important;background:#fff!important;box-shadow:0 3px 12px #1436220d!important;position:relative}.bx-chat-message-other{margin-right:auto!important;border:1px solid #e5e9e3!important;border-radius:18px 18px 18px 5px!important}.bx-chat-message-mine{margin-left:auto!important;border:1px solid #24563a!important;border-radius:18px 18px 5px 18px!important;background:#143622!important;color:#fff!important}
+.bx-chat-message-mine p,.bx-chat-message-mine strong,.bx-chat-message-mine span,.bx-chat-message-mine button{color:#fff}.bx-chat-message-mine [data-community-reaction-bar] button,.bx-chat-message-mine [data-focus-reply],.bx-chat-message-mine [data-community-replies-toggle]{color:#f5d77b!important}.bx-chat-message-mine .border-stone-100{border-color:#ffffff30!important}.bx-chat-message-mine input{color:#26352a!important}.bx-chat-message-mine [data-community-replies]{border-left:2px solid #d4af37}.bx-chat-message-mine [data-community-reply-form] button{background:#d4af37;color:#143622!important}.bx-chat-message-mine a{background:#ffffff18!important;border-color:#ffffff38!important;color:#fff!important}
+.bx-chat-message::before{content:"🌿";display:inline-grid;place-items:center;width:27px;height:27px;margin-right:7px;vertical-align:middle;border-radius:50%;background:#e9efe8;color:#143622;font-size:13px}.bx-chat-message-mine::before{display:none}.bx-chat-message-mine .text-stone-500,.bx-chat-message-mine .text-stone-600{color:#d5e2d6!important}
 @media(max-width:640px){.bx-chat-message{width:100%;padding:11px 12px!important}.bx-site-footer{padding-bottom:calc(1.25rem + env(safe-area-inset-bottom))}}@media(prefers-reduced-motion:reduce){.bx-footer-link{transition:none}}
 </style>
-<style id="bishnoism-conversation-bubble-refresh">
-/* Refined conversation layout: clear sender alignment, consistent spacing and no decorative pseudo-avatar collision. */
-#tab-community #communityFeed{display:flex;flex-direction:column;gap:14px;padding:12px 10px;background:#f7f8f4;border:1px solid #e5e9e1;border-radius:20px;max-height:66vh;overflow-y:auto}
-#tab-community #communityFeed [data-post-id].bx-chat-message{box-sizing:border-box;width:min(78%,620px);max-width:calc(100% - 52px);margin:0 auto 0 42px!important;padding:13px 15px!important;border:1px solid #e2e8df!important;border-radius:18px 18px 18px 5px!important;background:#fff!important;color:#26352a!important;box-shadow:0 3px 12px rgba(20,54,34,.06)!important;overflow-wrap:anywhere}
-#tab-community #communityFeed [data-post-id].bx-chat-message::before{content:attr(data-avatar)!important;position:absolute;left:-40px;right:auto;top:9px;display:grid;place-items:center;width:30px;height:30px;margin:0!important;border:2px solid #fff;border-radius:50%;background:#e8efe7;color:#143622;box-shadow:0 2px 6px rgba(20,54,34,.1);font-size:12px;font-weight:850}
-#tab-community #communityFeed [data-post-id].bx-chat-message-mine{align-self:flex-end;margin:0 42px 0 auto!important;border:1px solid #28583d!important;border-radius:18px 18px 5px 18px!important;background:#143622!important;color:#fff!important}
-#tab-community #communityFeed [data-post-id].bx-chat-message-mine::before{left:auto;right:-40px;background:#e7d9a8;color:#143622}
-#tab-community #communityFeed [data-post-id].bx-chat-message-mine strong,#tab-community #communityFeed [data-post-id].bx-chat-message-mine p,#tab-community #communityFeed [data-post-id].bx-chat-message-mine span{color:#fff}
-#tab-community #communityFeed [data-post-id].bx-chat-message-mine button{color:inherit}
-#tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-community-reaction-bar],#tab-community #communityFeed [data-post-id].bx-chat-message-mine section{border-color:#ffffff30!important}
-#tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-community-reaction],#tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-focus-reply],#tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-community-replies-toggle],#tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-pin-community-post],#tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-delete-community-post]{color:#f5d77b!important}
-#tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-community-reply-input]{color:#26352a!important;background:#fff!important}
-#tab-community #communityFeed [data-post-id].bx-chat-message-mine a{background:#ffffff18!important;border-color:#ffffff38!important;color:#fff!important}
-#tab-community #postEditor{position:sticky;bottom:8px;z-index:4;border:1px solid #dce5d9;border-radius:18px;background:#fffdf8;box-shadow:0 8px 24px rgba(20,54,34,.1);padding:12px}
-#tab-community #postEditor textarea{min-height:42px;max-height:120px;font-size:16px;line-height:1.45}
-#tab-community #postEditor button{min-height:42px}
-@media(max-width:640px){
- #tab-community #communityFeed{max-height:62vh;padding:12px 8px;gap:12px;border-radius:16px}
- #tab-community #communityFeed [data-post-id].bx-chat-message{width:calc(100% - 42px);max-width:calc(100% - 42px);margin-left:34px!important;padding:12px 13px!important}
- #tab-community #communityFeed [data-post-id].bx-chat-message-mine{margin-left:0!important;margin-right:34px!important}
- #tab-community #communityFeed [data-post-id].bx-chat-message::before{left:-34px;width:27px;height:27px}
- #tab-community #communityFeed [data-post-id].bx-chat-message-mine::before{left:auto;right:-34px}
- #tab-community #postEditor{bottom:4px;padding:10px}
-}
-@media(prefers-reduced-motion:reduce){#tab-community #communityFeed [data-post-id].bx-chat-message{transition:none!important}}
 
 
   <style id="bishnoism-fullscreen-exam-experience">
@@ -211,48 +187,6 @@ document.addEventListener('DOMContentLoaded', () => {
   </style>
 
 
-  <style id="bishnoism-community-chat-experience">
-    /* Community chat refresh: preserve existing Firestore components and global site navigation. */
-    #tab-community:not(.hidden){display:flex;flex-direction:column;gap:14px;min-height:min(78vh,900px)}
-    #tab-community>.bg-white:first-child{align-items:center;padding:18px 20px;border:1px solid #e5e9df;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#fffdf7 70%,#f0f6ee 100%);box-shadow:0 8px 24px rgba(19,46,27,.06)}
-    #tab-community>.bg-white:first-child h2{color:#132e1b;font-size:clamp(19px,2.6vw,25px);line-height:1.25;font-weight:900}
-    #tab-community>.bg-white:first-child p{margin-top:5px;color:#667267;font-size:12px;line-height:1.6}
-    #tab-community #pinnedChatBanner{border-radius:14px}
-    #tab-community #communityFeed{display:flex;flex:1 1 auto;flex-direction:column;gap:14px;min-height:320px;max-height:min(68vh,760px);overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;padding:18px 16px;border:1px solid #e5e9e1;border-radius:22px;background:#FCF9F0}
-    #tab-community #communityFeed [data-post-id].bx-chat-message{position:relative;align-self:flex-start;box-sizing:border-box;width:min(78%,680px);max-width:calc(100% - 54px);margin:0 0 0 42px!important;padding:14px 16px!important;border:1px solid #e1e7de!important;border-radius:18px 18px 18px 5px!important;background:#fff!important;color:#26352a!important;box-shadow:0 4px 14px rgba(19,46,27,.07)!important;overflow-wrap:anywhere}
-    #tab-community #communityFeed [data-post-id].bx-chat-message::before{content:attr(data-avatar)!important;position:absolute;left:-42px;right:auto;top:10px;display:grid;place-items:center;width:32px;height:32px;margin:0!important;border:2px solid #fff;border-radius:50%;background:#e5af16;color:#132e1b;box-shadow:0 2px 7px rgba(19,46,27,.14);font-size:12px;font-weight:900}
-    #tab-community #communityFeed [data-post-id].bx-chat-message-mine{align-self:flex-end;margin:0 42px 0 0!important;border:1px solid #234c31!important;border-radius:18px 18px 5px 18px!important;background:#132e1b!important;color:#fff!important}
-    #tab-community #communityFeed [data-post-id].bx-chat-message-mine::before{left:auto;right:-42px;background:#e5af16;color:#132e1b}
-    #tab-community #communityFeed [data-post-id].bx-chat-message-mine strong,#tab-community #communityFeed [data-post-id].bx-chat-message-mine p,#tab-community #communityFeed [data-post-id].bx-chat-message-mine span{color:#fff}
-    #tab-community #communityFeed [data-post-id].bx-chat-message-mine .text-stone-500,#tab-community #communityFeed [data-post-id].bx-chat-message-mine .text-stone-600{color:#d9e5d9!important}
-    #tab-community #communityFeed [data-post-id].bx-chat-message-mine button{color:inherit}
-    #tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-community-reaction-bar],#tab-community #communityFeed [data-post-id].bx-chat-message-mine section{border-color:#ffffff30!important}
-    #tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-community-reaction],#tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-focus-reply],#tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-community-replies-toggle],#tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-pin-community-post],#tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-delete-community-post]{color:#f5d77b!important}
-    #tab-community #communityFeed [data-post-id].bx-chat-message-mine [data-community-reply-input]{color:#26352a!important;background:#fff!important}
-    #tab-community #communityFeed [data-post-id].bx-chat-message-mine a{background:#ffffff18!important;border-color:#ffffff38!important;color:#fff!important}
-    #tab-community #communityFeed [data-community-replies]{border-left:2px solid #d4af37}
-    #tab-community #communityPollFeed{display:grid;gap:12px}
-    #tab-community #communityPollFeed:empty{display:none}
-    #tab-community #communityPollFeed>article{width:100%;max-width:100%;margin:0!important;border-radius:18px!important;border:1px solid #e4e8de!important;background:#fff!important;color:#26352a!important;box-shadow:0 4px 14px rgba(19,46,27,.06)!important}
-    #tab-community #postAuthPrompt{border:1px solid #e1e8dc;border-radius:18px;background:#fff}
-    #tab-community #postEditor{position:sticky;bottom:8px;z-index:8;display:flex;flex-direction:column;gap:10px;border:1px solid #dce5d9;border-radius:20px;background:#fff;box-shadow:0 10px 28px rgba(19,46,27,.12);padding:12px}
-    #tab-community #postEditor textarea{min-height:44px;max-height:120px;font-size:16px;line-height:1.5}
-    #tab-community #postEditor button{min-height:44px;touch-action:manipulation}
-    #tab-community #postEditor button:disabled{opacity:.55;cursor:not-allowed}
-    #tab-community #postLinkField{display:block}
-    #tab-community #postLinkField.hidden{display:none}
-    #tab-community .maintenance-posting-locked{opacity:.78}
-    @media(max-width:640px){
-      #tab-community:not(.hidden){min-height:65dvh}
-      #tab-community>.bg-white:first-child{align-items:flex-start;padding:15px;border-radius:17px}
-      #tab-community #communityFeed{min-height:280px;max-height:62dvh;padding:14px 10px;gap:12px;border-radius:17px}
-      #tab-community #communityFeed [data-post-id].bx-chat-message{width:calc(100% - 40px);max-width:calc(100% - 40px);margin-left:32px!important;padding:12px 13px!important}
-      #tab-community #communityFeed [data-post-id].bx-chat-message-mine{margin-left:0!important;margin-right:32px!important}
-      #tab-community #communityFeed [data-post-id].bx-chat-message::before{left:-33px;width:27px;height:27px}
-      #tab-community #communityFeed [data-post-id].bx-chat-message-mine::before{left:auto;right:-33px}
-      #tab-community #postEditor{bottom:4px;padding:10px;border-radius:17px}
-    }
-    @media(prefers-reduced-motion:reduce){#tab-community #communityFeed{scroll-behavior:auto}#tab-community #communityFeed [data-post-id].bx-chat-message{transition:none!important}}
   
 
   <style id="bishnoism-notification-experience">
@@ -374,9 +308,6 @@ document.addEventListener('DOMContentLoaded', () => {
         <span class="bnav-label" data-lang-key="nav-exam">परीक्षा</span>
       </button>
 
-      <button onclick="window.switchTab('community')" id="bnav-community" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl border border-transparent text-[11px] font-semibold text-stone-600 hover:bg-stone-100 transition-all">
-        <span class="bnav-icon h-8 w-14 rounded-full flex items-center justify-center text-base mb-0.5" aria-hidden="true">💬</span>
-        <span class="bnav-label" data-lang-key="nav-community">संवाद</span>
       
 
       <button onclick="window.BishnoiApp.openProfileOrAuth()" id="bnav-profile" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl border border-transparent text-[11px] font-semibold text-stone-600 hover:bg-stone-100 transition-all">
@@ -709,56 +640,6 @@ document.addEventListener('DOMContentLoaded', () => {
     </section>
 
     <!-- 4. SAMVAD LIVE COMMUNITY CHAT TAB -->
-    <section id="tab-community" class="hidden space-y-4">
-      <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h2 class="font-yatra text-xl text-forest">💬 समाज संवाद मंच (Live Community Chat)</h2>
-          <p class="text-xs text-stone-500">विचार, नियम चर्चा एवं समाज संवाद (सुरक्षित एवं मर्यादित)</p>
-        </div>
-        <span class="inline-flex items-center gap-2 self-start rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-800 sm:self-center"><span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span> Live Chat · सदस्यों के संदेश और जवाब</span>
-      </div>
-
-      <div id="pinnedChatBanner" class="hidden bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-xl shadow-sm flex items-start justify-between gap-3">
-        <div class="text-xs space-y-0.5">
-          <div class="font-bold text-amber-900">📌 पिन किया गया संदेश</div>
-          <p id="pinnedChatText" class="text-stone-700 font-medium"></p>
-        </div>
-      </div>
-
-      <div class="flex justify-center py-1"><span class="rounded-full border border-amber-200 bg-amber-100/70 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-900">आज</span></div>
-      <div id="communityFeed" class="space-y-3 max-h-[60vh] overflow-y-auto p-2 bg-stone-100/70 rounded-2xl border border-stone-200 custom-scrollbar"><div id="communityPollFeed" class="space-y-3" aria-live="polite"></div></div>
-
-      <div id="postAuthPrompt" class="bg-white p-4 rounded-2xl border border-stone-200 text-center space-y-2">
-        <p class="text-xs text-stone-600">संवाद मंच में संदेश भेजने के लिए कृपया लॉगिन करें।</p>
-        <button onclick="window.BishnoiAuth.openAuthModal()" class="px-4 py-2 bg-forest text-white text-xs font-semibold rounded-xl">लॉगिन करें</button>
-      </div>
-
-      <div id="postEditor" class="hidden bg-white p-3.5 rounded-2xl border-2 border-emerald-800/20 shadow-md space-y-2.5">
-        <div id="communityEmojiPicker" class="hidden rounded-xl border border-stone-200 bg-white p-3 shadow-sm" aria-label="इमोजी चुनें">
-          <p class="mb-2 px-1 text-[10px] font-bold text-stone-500">त्वरित इमोजी</p>
-          <div class="grid grid-cols-6 gap-2 text-xl">
-            <button type="button" data-community-emoji="😀" class="rounded-lg p-1 hover:bg-amber-50">😀</button><button type="button" data-community-emoji="😂" class="rounded-lg p-1 hover:bg-amber-50">😂</button><button type="button" data-community-emoji="❤️" class="rounded-lg p-1 hover:bg-amber-50">❤️</button><button type="button" data-community-emoji="🙏" class="rounded-lg p-1 hover:bg-amber-50">🙏</button><button type="button" data-community-emoji="👍" class="rounded-lg p-1 hover:bg-amber-50">👍</button><button type="button" data-community-emoji="🎉" class="rounded-lg p-1 hover:bg-amber-50">🎉</button><button type="button" data-community-emoji="🌿" class="rounded-lg p-1 hover:bg-amber-50">🌿</button><button type="button" data-community-emoji="🔥" class="rounded-lg p-1 hover:bg-amber-50">🔥</button><button type="button" data-community-emoji="✅" class="rounded-lg p-1 hover:bg-amber-50">✅</button><button type="button" data-community-emoji="💡" class="rounded-lg p-1 hover:bg-amber-50">💡</button><button type="button" data-community-emoji="📚" class="rounded-lg p-1 hover:bg-amber-50">📚</button><button type="button" data-community-emoji="🏆" class="rounded-lg p-1 hover:bg-amber-50">🏆</button>
-          </div>
-        </div>
-        <div id="communityAttachMenu" class="hidden rounded-xl border border-stone-200 bg-white p-2 shadow-sm">
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-community-attachment="poll" class="rounded-xl border border-stone-200 bg-stone-50 p-3 text-left text-xs font-bold text-forest">📊 पोल (Poll)</button>
-            <button type="button" data-community-attachment="event" class="rounded-xl border border-stone-200 bg-stone-50 p-3 text-left text-xs font-bold text-forest">📅 इवेंट (Event)</button>
-          </div>
-        </div>
-        <div class="flex items-end gap-2">
-          <button type="button" id="communityEmojiToggle" class="h-10 w-10 shrink-0 rounded-full border border-stone-200 bg-stone-50 text-xl" aria-label="इमोजी खोलें">☺</button>
-          <button type="button" id="communityAttachToggle" class="h-10 w-10 shrink-0 rounded-full border border-stone-200 bg-stone-50 text-xl" aria-label="अटैचमेंट विकल्प खोलें">＋</button>
-          <div class="min-w-0 flex-1 rounded-2xl border border-stone-200 bg-stone-100 px-3 py-2">
-            <textarea id="postText" rows="1" maxlength="300" placeholder="संदेश लिखें…" class="w-full resize-none bg-transparent text-sm leading-relaxed outline-none" oninput="window.BishnoiCommunity.autoResize?.(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();window.BishnoiCommunity.submitPost();}"></textarea>
-          </div>
-          <button type="button" onclick="window.BishnoiCommunity.submitPost()" class="h-10 w-10 shrink-0 rounded-full bg-forest text-white text-lg shadow" aria-label="संदेश भेजें">➤</button>
-        </div>
-        <label id="postLinkField" data-owner-only="true" class="hidden rounded-xl border border-amber-200 bg-amber-50/70 p-3 space-y-1"><span class="text-xs font-bold text-forest">📎 Owner attachment · PDF / वेबसाइट लिंक (वैकल्पिक)</span><input id="postLinkUrl" type="url" maxlength="2000" inputmode="url" placeholder="https://…" class="w-full rounded-xl border border-stone-300 bg-white p-3 text-sm text-stone-800"><span class="text-[11px] text-stone-600">यह सुविधा केवल Owner के लिए उपलब्ध है।</span></label>
-
-      </div>
-    
-
     <!-- EXTRA TAB: DIGITAL JAAP MALA -->
     <section id="tab-mala" class="hidden max-w-md mx-auto space-y-6">
       <div class="text-center space-y-1">
