@@ -236,7 +236,7 @@ test("inline handler paths in index.html and owner-studio.html resolve after run
   ownerDom.window.close();
 });
 
-test("auth/profile handlers and all five navigation tabs run without throwing and reveal their targets", () => {
+test("auth/profile handlers and the four remaining navigation tabs run without throwing and reveal their targets", () => {
   const dom = makeDom();
   const { window } = dom;
   window.BishnoiAuth = { openAuthModal: function earlyAuthPlaceholder() {} };
@@ -255,7 +255,7 @@ test("auth/profile handlers and all five navigation tabs run without throwing an
   assert.equal(window.document.getElementById("authModal").hidden, false);
   assert.doesNotThrow(() => appObject.openProfileOrAuth());
   assert.equal(window.document.getElementById("authModal").hidden, false);
-  for (const tab of ["home", "sahitya", "pariksha", "community", "profile"]) {
+  for (const tab of ["home", "sahitya", "pariksha", "profile"]) {
     assert.doesNotThrow(() => window.switchTab(tab), tab);
     if (tab === "profile") {
       // Profile is intentionally implemented as a modal, not a tab-profile panel.
