@@ -11,46 +11,13 @@ const scriptJs = readFileSync(path.join(root, 'script.js'), 'utf8');
 const mediaJs = readFileSync(path.join(root, 'mediaEngine.js'), 'utf8');
 const rules = readFileSync(path.join(root, 'firestore.rules'), 'utf8');
 
-test('Owner Studio exposes separate maintenance status, message, and access controls for the four requested sections', () => {
-  for (const id of [
-    'lock_home', 'msg_home', 'allow_home',
-    'lock_sahitya', 'msg_sahitya', 'allow_sahitya',
-    'lock_pariksha', 'msg_pariksha', 'allow_pariksha',
-    'lock_samvad', 'msg_samvad', 'allow_samvad'
-  ]) {
-    assert.equal((ownerHtml.match(new RegExp('id="' + id + '"', 'g')) || []).length, 1, id + ' should exist exactly once');
-  }
-  assert.match(ownerHtml, /sectionMessages/);
-  assert.match(ownerHtml, /sectionAllow/);
-});
 
-test('Maintenance settings preserve the existing settings/maintenance document and legacy section controls', () => {
-  assert.match(ownerHtml, /collection\('settings'\)\.doc\('maintenance'\)\.set/);
-  assert.match(ownerHtml, /mala: document\.getElementById\('lock_mala'\)/);
-  assert.match(ownerHtml, /history: document\.getElementById\('lock_history'\)/);
-  assert.match(ownerHtml, /community: selected\('lock_samvad'\) !== 'maintenance' \? 'off'/);
-  assert.match(ownerHtml, /allow_samvad/);
-});
 
-test('Main website renders per-section maintenance messages and community posting remains blocked during maintenance', () => {
-  assert.match(scriptJs, /const sectionMessages = m\.sectionMessages \|\| \{\}/);
-  assert.match(scriptJs, /const sectionAllow = m\.sectionAllow \|\| \{\}/);
-  assert.match(scriptJs, /sectionMessages\[key\]/);
-  assert.match(scriptJs, /communityMode === 'posting_only' \|\| communityMode === 'both'/);
-  assert.match(scriptJs, /अभी नए संदेश भेजना अस्थायी रूप से बंद है/);
-});
 
-test('Firestore validates maintenance settings and enforces community maintenance at the database boundary', () => {
-  assert.match(rules, /function validMaintenanceSettings\(\)/);
-  assert.match(rules, /sectionMessages/);
-  assert.match(rules, /sectionAllow/);
-  assert.match(rules, /get\('community', 'off'\) in \['off', 'posting_only', 'both'\]/);
-  assert.match(rules, /function communityPostingAllowed\(\)/);
-  assert.match(rules, /get\('sections', \{\}\)\.get\('community', 'off'\) == 'off'/);
-  assert.match(rules, /get\('globalMode', 'off'\) in \['off', 'web_only', 'phone_only'\]/);
-  assert.match(rules, /get\('globalMode', 'off'\) == 'both'/);
-  assert.match(rules, /communityUserNotBlocked\(request\.auth\.uid\)/);
-});
+
+
+
+
 
 test('Public leaderboard uses rank IDs and is populated from the Owner Studio dailyWinners document', () => {
   for (const id of ['rank1Name', 'rank1Score', 'rank2Name', 'rank2Score', 'rank3Name', 'rank3Score']) {
@@ -119,11 +86,7 @@ test('Daily Quiz results CTA opens the public winner leaderboard, separately fro
   assert.match(scriptJs, /state\.myResults/);
 });
 
-test('Community actions use the current Firebase Auth session instead of waiting on stale observer state', () => {
-  assert.match(scriptJs, /const activeUser = state\.auth \? state\.auth\.currentUser : state\.user/);
-  assert.match(scriptJs, /state\.user = activeUser/);
-  assert.match(scriptJs, /const signedInUser = state\.auth \? state\.auth\.currentUser : state\.user/);
-});
+
 
 
 test('Owner daily-results toggle controls the complete winners panel and not the Main/Mock results desk', () => {
@@ -168,34 +131,11 @@ test('Home maintenance shows Owner-published YouTube and audio media cards using
   assert.match(mediaJs, /openMedia\(item\)/);
 });
 
-test('Community uses private per-member like/dislike reactions with server-side validation', () => {
-  assert.match(scriptJs, /window\.BishnoiCommunity\.loadReactions = async function/);
-  assert.match(scriptJs, /window\.BishnoiCommunity\.toggleReaction = async function/);
-  assert.match(scriptJs, /data-community-reaction="like"/);
-  assert.match(scriptJs, /data-community-reaction="dislike"/);
-  assert.match(rules, /match \/reactions\/\{reactorUid\}/);
-  assert.match(rules, /reactorUid == request\.auth\.uid/);
-  assert.match(rules, /'like', 'dislike'/);
-});
 
-test('Community read receipts count one first read per signed-in member without exposing reader identities', () => {
-  assert.match(scriptJs, /async function markCommunityPostRead\(post\)/);
-  assert.match(scriptJs, /transaction\.set\(readRef/);
-  assert.match(scriptJs, /readCount: firebase\.firestore\.FieldValue\.increment\(1\)/);
-  assert.match(rules, /match \/reads\/\{readerUid\}/);
-  assert.match(rules, /readerUid == request\.auth\.uid/);
-});
 
-test('Community includes owner-created polls with one vote per signed-in member and visible like controls', () => {
-  assert.match(indexHtml, /id="communityPollFeed"/);
-  assert.match(ownerHtml, /id="ownerCommunityPollManager"/);
-  assert.match(scriptJs, /window\.BishnoiCommunity\.createPoll = async function/);
-  assert.match(scriptJs, /window\.BishnoiCommunity\.votePoll = async function/);
-  assert.match(scriptJs, /data-community-reaction="like"/);
-  assert.match(scriptJs, /data-community-reaction="dislike"/);
-  assert.match(rules, /match \/communityPolls\/\{pollId\}/);
-  assert.match(rules, /voterUid == request\.auth\.uid/);
-});
+
+
+
 
 test('Home maintenance notice is mounted only inside the Home tab and is excluded from the Home lock pass', () => {
   assert.match(scriptJs, /const homeSection = byId\('tab-home'\)/);
@@ -218,54 +158,16 @@ test('Personal published results stay in My Results and are scoped to the signed
   assert.match(scriptJs, /const rows = allRows\.filter\(row => row\.mode === 'quiz' \|\| resultsReleased\)/);
 });
 
-test('Community uses one unfiltered conversation instead of the removed topic picker', () => {
-  assert.doesNotMatch(indexHtml, /id="chatTopicFilter"|📋 सभी विषय/);
-  assert.match(indexHtml, /id="communityFeed"/);
-  assert.match(indexHtml, /id="postEditor"/);
-});
 
-test('Owner Community poll manager is grouped under Literature and Media management', () => {
-  assert.equal((ownerHtml.match(/id="ownerCommunityPollManager"/g) || []).length, 1);
-  assert.match(ownerHtml, /data-studio-page="media"/);
-  assert.doesNotMatch(ownerHtml, /data-studio-page="polls"/);
-  assert.match(ownerHtml, /media:\s*\{\s*pane: 'pane_media',[\s\S]*?panels: \['ownerCommunityPollManager'\]/);
-  assert.match(ownerHtml, /const OWNER_STUDIO_ROUTE_PANELS = \[[\s\S]*?'ownerCommunityPollManager'/);
-});
 
-test('Community Poll and Event attachments show a neutral unavailable message to non-owners', () => {
-  assert.match(indexHtml, /data-community-attachment="poll"/);
-  assert.match(indexHtml, /data-community-attachment="event"/);
-  assert.doesNotMatch(indexHtml, /सामान्य सदस्यों के लिए उपलब्ध नहीं हैं/);
-  const start = scriptJs.indexOf('window.BishnoiCommunity.openAttachment = async function (type)');
-  const end = scriptJs.indexOf('window.BishnoiCommunity.autoResize', start);
-  const handler = scriptJs.slice(start, end);
-  assert.ok(handler.includes("if (!state.isOwner) return notify('यह सुविधा अभी उपलब्ध नहीं है。', 'error');") || handler.includes("if (!state.isOwner) return notify('यह सुविधा अभी उपलब्ध नहीं है।', 'error');"));
-  assert.ok(handler.includes("if (type === 'event') {"));
-});
 
-test('Community reference controls use the existing Firebase conversation while feedback stays in its separate section', () => {
-  assert.match(indexHtml, /id="postLinkUrl"/);
-  assert.doesNotMatch(indexHtml, /submitFeedback\(\)/);
-  assert.match(indexHtml, /window\.BishnoismSite\.openFeedback\(\)/);
-  assert.match(scriptJs, /window\.BishnoiCommunity\.insertEmoji/);
-  assert.match(scriptJs, /window\.BishnoiCommunity\.togglePinned/);
-  assert.match(scriptJs, /window\.BishnoiCommunity\.submitFeedback/);
-  assert.match(scriptJs, /data-pin-community-post/);
-  assert.match(rules, /match \/communityFeedback\/\{feedbackId\}/);
-  assert.match(rules, /request\.resource\.data\.linkUrl\.matches\('https:\/\/\.\*'\)/);
-});
 
-test('Maintenance reference preview is live-bound to existing controls and does not fake audio playback', () => {
-  assert.match(ownerHtml, /id="ownerMaintenanceLivePreview"/);
-  assert.match(ownerHtml, /updateMaintenanceLivePreview/);
-  assert.match(ownerHtml, /यह प्रीव्यू आपके ऊपर चुने गए मेंटेनेंस मोड/);
-  assert.match(ownerHtml, /id="ownerCommunityFeedbackPanel"/);
-  assert.match(ownerHtml, /function loadCommunityFeedback/);
-});
-test('Community feedback writes obey the same posting maintenance lock as messages', () => {
-  const feedbackRule = rules.slice(rules.indexOf('match /communityFeedback/'), rules.indexOf('match /communityPolls/'));
-  assert.match(feedbackRule, /communityPostingAllowed\(\)/);
-});
+
+
+
+
+
+
 
 test('Home maintenance includes a Daily Quiz action beside the existing bhajan and video content', () => {
   assert.match(scriptJs, /id="platformMaintenanceQuizCta"/);
@@ -287,11 +189,7 @@ test('Result verification desk is Owner-only in the separate exam portal', () =>
   assert.match(portalHtml, /roleSnap\.data\(\)\?\.role === "owner"/);
   assert.match(portalHtml, /roleSnapshot\.data\(\)\?\.role !== "owner"/);
 });
-test('Owner-only community attachments are enforced by primary-owner rules, not editor permissions', () => {
-  assert.match(indexHtml, /id="postLinkField" data-owner-only="true"/);
-  assert.match(scriptJs, /setVisible\('postLinkField', !!state\.isOwner\)/);
-  assert.match(rules, /linkUrl' in request\.resource\.data\) \|\| examOwner\(\)/);
-});
+
 test('Mock exam report selection and archive actions use saved exam display names', () => {
   assert.match(ownerHtml, /id="reviewExamModeFilter"/);
   assert.match(ownerHtml, /d\.mode !== selectedMode/);
@@ -310,4 +208,26 @@ test('Every locked section uses the same branded update-panel design as Home wit
   assert.match(scriptJs, /\$\{escapeHtml\(label\)\} — नए फीचर आ रहे हैं/);
   assert.match(scriptJs, /bg-gradient-to-br from-amber-50 via-white to-emerald-50/);
   assert.match(scriptJs, /अपडेट जारी/);
+});
+
+
+test('Owner Studio exposes maintenance controls only for active website sections', () => {
+  for (const id of ['lock_home', 'msg_home', 'allow_home', 'lock_sahitya', 'msg_sahitya', 'allow_sahitya', 'lock_pariksha', 'msg_pariksha', 'allow_pariksha']) {
+    assert.equal((ownerHtml.match(new RegExp('id="' + id + '"', 'g')) || []).length, 1, id + ' should exist exactly once');
+  }
+  for (const id of ['lock_samvad', 'msg_samvad', 'allow_samvad']) {
+    assert.doesNotMatch(ownerHtml, new RegExp('id="' + id + '"'));
+  }
+});
+
+test('Maintenance settings retain the existing document and unrelated section controls only', () => {
+  assert.match(ownerHtml, /collection\('settings'\)\.doc\('maintenance'\)\.set/);
+  assert.match(ownerHtml, /mala: document\.getElementById\('lock_mala'\)/);
+  assert.match(ownerHtml, /history: document\.getElementById\('lock_history'\)/);
+  assert.doesNotMatch(ownerHtml, /lock_samvad|allow_samvad|msg_samvad|community:\s*selected/);
+});
+
+test('Samvaad-specific Owner Studio preview and feedback/poll handlers are removed', () => {
+  assert.doesNotMatch(ownerHtml, /communityMode|loadCommunityFeedback\s*=|createCommunityPoll\s*=/);
+  assert.doesNotMatch(ownerHtml, /ownerCommunityFeedbackPanel|ownerCommunityPollManager/);
 });

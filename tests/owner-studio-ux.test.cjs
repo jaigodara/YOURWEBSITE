@@ -55,11 +55,7 @@ test("manual exam review can print a complete batch report with identity and rev
   assert.match(ownerStudio, /window\.print\(\)/);
 });
 
-test("Owner Studio groups poll management with Literature and Media and removes its separate route", () => {
-  assert.match(ownerStudio, /साहित्य \/ मीडिया एवं मतदान प्रबंधन/);
-  assert.doesNotMatch(ownerStudio, /data-studio-page="polls"/);
-  assert.match(ownerStudio, /media:\s*\{[\s\S]*?panels: \['ownerCommunityPollManager'\]/);
-});
+
 
 test("Re-entry decisions are one-time, persisted, and removed from the pending-request queue", () => {
   assert.match(ownerStudio, /lateEntryRequested: false/);
@@ -109,4 +105,10 @@ test('Saved exam display names update the archive action after Firestore setting
   const loader = ownerStudio.slice(start, end);
   assert.match(loader, /ownerMainStartLabel/);
   assert.match(loader, /window\.handleArchiveExamModeChange\?\.\(\)/);
+});
+
+test('Owner Studio removes Samvaad feedback and poll management panels', () => {
+  for (const id of ['ownerCommunityFeedbackPanel', 'ownerCommunityPollManager', 'lock_samvad', 'allow_samvad']) {
+    assert.doesNotMatch(ownerStudio, new RegExp('id="' + id + '"'));
+  }
 });

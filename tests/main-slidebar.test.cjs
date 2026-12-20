@@ -10,8 +10,8 @@ const css = readFileSync(path.join(root, 'slidebar.css'), 'utf8');
 const script = readFileSync(path.join(root, 'script.js'), 'utf8');
 const ownerHtml = readFileSync(path.join(root, 'owner-studio.html'), 'utf8');
 
-test('Main slidebar is wired without replacing the five core bottom tabs', () => {
-  for (const id of ['bnav-home', 'bnav-library', 'bnav-quiz', 'bnav-community', 'bnav-profile']) {
+test('Main slidebar is wired without replacing the four remaining core bottom tabs', () => {
+  for (const id of ['bnav-home', 'bnav-library', 'bnav-quiz', 'bnav-profile']) {
     assert.ok(html.includes('id="' + id + '"'), 'core bottom tab must remain: ' + id);
   }
   assert.match(html, /href="slidebar\.css"/);
