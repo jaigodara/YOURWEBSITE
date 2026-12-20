@@ -6192,8 +6192,7 @@ return review ? {
       const sectionAllow = {
         home: document.getElementById('allow_home')?.checked === true,
         library: document.getElementById('allow_sahitya')?.checked === true,
-        quiz: document.getElementById('allow_pariksha')?.checked === true,
-        community: document.getElementById('allow_samvad')?.checked === true
+        quiz: document.getElementById('allow_pariksha')?.checked === true
       };
       try {
         await db.collection('settings').doc('maintenance').set({
