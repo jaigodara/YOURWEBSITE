@@ -1059,7 +1059,7 @@ Ans: B"></textarea>
               <div class="flex items-center justify-between gap-2"><span class="font-bold">💬 संवाद मंच (Samvad)</span><select id="lock_samvad" class="p-2 rounded-lg border text-xs font-semibold"><option value="open">🟢 चालू</option><option value="maintenance">🛠️ मेंटेनेंस</option></select></div>
               <input id="msg_samvad" maxlength="250" class="w-full rounded-lg border border-stone-200 bg-white p-2" placeholder="संवाद मंच के लिए रखरखाव संदेश">
               <label class="flex items-start gap-2 text-[11px] text-stone-600"><input id="allow_samvad" type="checkbox" class="mt-0.5 accent-forest"><span>रखरखाव में पुराने संदेश पढ़ने दें (नए संदेश बंद रहेंगे)</span></label>
-            </div>
+            
             <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-stone-50 border border-stone-200">
               <span>📿 जप माला (Mala)</span><select id="lock_mala" class="p-2 rounded-lg border text-xs"><option value="off">🟢 चालू</option><option value="both">🔴 लॉक</option></select>
             </div>
@@ -1092,7 +1092,7 @@ Ans: B"></textarea>
 <section id="ownerCommunityFeedbackPanel" class="bg-white p-5 rounded-3xl border border-emerald-200 shadow-sm space-y-3">
   <div class="flex items-center justify-between gap-2"><div><h3 class="font-yatra text-base text-forest">💬 समाज सुझाव / Feedback Inbox</h3><p class="text-xs text-stone-500">सदस्यों द्वारा भेजे गए सुझाव केवल Owner देख सकता है।</p></div><button type="button" onclick="loadCommunityFeedback()" class="rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs font-bold">↻ रिफ्रेश</button></div>
   <div id="ownerCommunityFeedbackList" class="space-y-2 text-xs" aria-live="polite">सुझाव देखने के लिए रिफ्रेश दबाएँ।</div>
-</section>
+
 
 <!-- TRUSTED EDITORS ROLE MANAGER -->
 <div id="ownerTrustedEditorsPanel" class="bg-white p-5 rounded-3xl border border-stone-200 shadow-sm space-y-4">
@@ -1212,7 +1212,7 @@ Ans: B"></textarea>
           <input id="ownerCommunityPollTitle" maxlength="180" class="w-full rounded-xl border border-stone-300 p-3 text-sm" placeholder="मतदान का प्रश्न लिखें">
           <textarea id="ownerCommunityPollOptions" rows="4" maxlength="500" class="w-full rounded-xl border border-stone-300 p-3 text-sm" placeholder="विकल्प लिखें — हर विकल्प अलग पंक्ति में"></textarea>
           <button type="button" onclick="createCommunityPoll()" class="w-full rounded-xl bg-forest px-4 py-3 text-sm font-bold text-white">मतदान प्रकाशित करें</button>
-        </section>
+        
 </main>
 
   <style>
@@ -1743,7 +1743,7 @@ const OWNER_STUDIO_ROUTES = {
   media: {
     pane: 'pane_media',
     permission: 'media',
-    panels: ['ownerCommunityPollManager']
+    panels: []
   },
   questions: {
     pane: 'pane_quiz',
@@ -1782,7 +1782,6 @@ const OWNER_STUDIO_ROUTES = {
     panels: [
       'ownerExamVisibilitySettingsPanel',
       'ownerMaintenanceSettingsPanel',
-      'ownerCommunityFeedbackPanel',
       'ownerTrustedEditorsPanel',
       'ownerProctoringPanel'
     ]
@@ -1809,12 +1808,10 @@ const OWNER_STUDIO_ROUTE_PANELS = [
   'ownerAdmitCardSettingsPanel',
   'ownerNotificationCard',
   'ownerMaintenanceSettingsPanel',
-  'ownerCommunityFeedbackPanel',
   'ownerTrustedEditorsPanel',
   'ownerDataDashboard',
   'ownerDataExportPanel',
-  'ownerExportPanel',
-  'ownerCommunityPollManager'
+  'ownerExportPanel'
 ];
 
 function moveOwnerStudioPanels() {
@@ -1839,9 +1836,7 @@ function moveOwnerStudioPanels() {
     if (panel && questionPane && !questionPane.contains(panel)) questionPane.appendChild(panel);
   });
   const mediaPane = document.getElementById('pane_media');
-  const pollPanel = document.getElementById('ownerCommunityPollManager');
-  if (pollPanel && mediaPane && !mediaPane.contains(pollPanel)) mediaPane.appendChild(pollPanel);
-  if (pollPanel) pollPanel.setAttribute('data-owner-only', 'true');
+  
 }
 
 function openStudioPage(page) {
@@ -6165,7 +6160,7 @@ return review ? {
         if (message) message.value = data.message || '';
         if (bypass) bypass.checked = data.vipBypass !== false;
         const sections = data.sections || {};
-        const sectionControls = { home: 'lock_home', mala: 'lock_mala', library: 'lock_sahitya', quiz: 'lock_pariksha', community: 'lock_samvad', history: 'lock_history' };
+        const sectionControls = { home: 'lock_home', mala: 'lock_mala', library: 'lock_sahitya', quiz: 'lock_pariksha', history: 'lock_history' };
         Object.entries(sectionControls).forEach(([key, id]) => {
           const el = document.getElementById(id);
           if (!el) return;
@@ -6180,7 +6175,7 @@ return review ? {
           const el = document.getElementById(id);
           if (el) el.value = String(sectionMessages[key] || '');
         });
-        const allowControls = { home: 'allow_home', library: 'allow_sahitya', quiz: 'allow_pariksha', community: 'allow_samvad' };
+        const allowControls = { home: 'allow_home', library: 'allow_sahitya', quiz: 'allow_pariksha' };
         Object.entries(allowControls).forEach(([key, id]) => {
           const el = document.getElementById(id);
           if (!el) return;
@@ -6202,15 +6197,12 @@ return review ? {
         mala: document.getElementById('lock_mala')?.value || 'off',
         library: selected('lock_sahitya') === 'maintenance' ? 'both' : 'off',
         quiz: selected('lock_pariksha') === 'maintenance' ? 'both' : 'off',
-        community: selected('lock_samvad') !== 'maintenance' ? 'off'
-          : (document.getElementById('allow_samvad')?.checked ? 'posting_only' : 'both'),
         history: document.getElementById('lock_history')?.value || 'off'
       };
       const sectionMessages = {
         home: String(document.getElementById('msg_home')?.value || '').trim().slice(0, 250),
         library: String(document.getElementById('msg_sahitya')?.value || '').trim().slice(0, 250),
-        quiz: String(document.getElementById('msg_pariksha')?.value || '').trim().slice(0, 250),
-        community: String(document.getElementById('msg_samvad')?.value || '').trim().slice(0, 250)
+        quiz: String(document.getElementById('msg_pariksha')?.value || '').trim().slice(0, 250)
       };
       const sectionAllow = {
         home: document.getElementById('allow_home')?.checked === true,
