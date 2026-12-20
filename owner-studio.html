@@ -6155,7 +6155,7 @@ return review ? {
         });
         const sectionMessages = data.sectionMessages || {};
         const sectionAllow = data.sectionAllow || {};
-        const messageControls = { home: 'msg_home', library: 'msg_sahitya', quiz: 'msg_pariksha', community: 'msg_samvad' };
+        const messageControls = { home: 'msg_home', library: 'msg_sahitya', quiz: 'msg_pariksha' };
         Object.entries(messageControls).forEach(([key, id]) => {
           const el = document.getElementById(id);
           if (el) el.value = String(sectionMessages[key] || '');
